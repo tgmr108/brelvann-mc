@@ -27,18 +27,23 @@ document.querySelectorAll('[data-copy]').forEach(button => {
   let busy = false;
   let nextRequest = 0;
   let fallbackCache;
+  let serverClockOffset = 0;
 
   function validCount(count) {
     return Number.isSafeInteger(count) && count >= 0;
   }
   function recent(timestamp, maxAge) {
-    return Number.isFinite(timestamp) && timestamp > 0 && Date.now() - timestamp <= maxAge && timestamp - Date.now() <= 60000;
+    const now = Date.now() + serverClockOffset;
+    return Number.isFinite(timestamp) && timestamp > 0 && now - timestamp <= maxAge && timestamp - now <= 60000;
   }
   async function readJson(endpoint) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(endpoint, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+      // HTTP Date provides a reference independent of the visitor's device clock.
+      const serverDate = Date.parse(response.headers.get('Date'));
+      if (Number.isFinite(serverDate)) serverClockOffset = serverDate - Date.now();
       if (!response.ok) throw new Error('Status unavailable');
       return await response.json();
     } finally { clearTimeout(timeout); }
