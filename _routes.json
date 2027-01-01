@@ -19,6 +19,8 @@
     "/security-client.mjs",
     "/security-ui.mjs",
     "/security-validation.mjs",
+    "/player-skin.mjs",
+    "/skinview3d-3.4.2.js",
     "/assets/valle.webp",
     "/assets/refugio.webp",
     "/assets/server-icon.png",
