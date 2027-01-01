@@ -35,7 +35,7 @@ async function load(data){
   const caption=node('div',null,'player-skin-caption');
   caption.append(node('span','TU JUGADOR','player-skin-eyebrow'),node('h2',data.user.nickName));
   if(data.user.rankState==='confirmed')caption.append(node('span',data.user.globalRank,'player-skin-rank'));
-  const note=node('div','Cargando tu skin del servidorâ€¦','player-skin-status');note.dataset.skinStatus='';note.setAttribute('role','status');
+  const note=node('div','Cargando tu skin del servidor\u2026','player-skin-status');note.dataset.skinStatus='';note.setAttribute('role','status');
   const actions=node('div',null,'player-skin-actions');actions.hidden=true;
   for(const [text,angle] of [['Girar a la izquierda',-.45],['Girar a la derecha',.45],['Restablecer vista',0]]){
     const button=node('button',text);button.type='button';button.addEventListener('click',()=>{
@@ -51,7 +51,7 @@ async function load(data){
     const response=await fetch('/api/v1/me/skin',{credentials:'same-origin',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal,headers:{Accept:'image/png'}});
     if(own!==generation)return;
     if(response.status===401){invalidateAccount();dispose();return;}
-    if(response.status===404){status('La skin del servidor todavÃ­a no estÃ¡ disponible.');return;}
+    if(response.status===404){status('La skin del servidor todav\u00eda no est\u00e1 disponible.');return;}
     if(!response.ok||response.headers.get('Content-Type')?.split(';')[0]!=='image/png')throw Error('UNAVAILABLE');
     const model=response.headers.get('X-Brelvann-Skin-Model');
     const source=response.headers.get('X-Brelvann-Skin-Source');
@@ -91,7 +91,7 @@ async function load(data){
     });
     resize=new ResizeObserver(()=>{if(viewer)viewer.setSize(Math.max(stage.clientWidth,240),Math.max(stage.clientHeight,350));});resize.observe(stage);
     observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;pause();});observer.observe(stage);
-    caption.append(node('span',source==='applied-profile'?'Skin aplicada':'Ãšltima skin asignada','player-skin-source'));
+    caption.append(node('span',source==='applied-profile'?'Skin aplicada':'\u00daltima skin asignada','player-skin-source'));
     actions.hidden=false;status(reduced.matches?'Arrastra o usa los botones para girar tu skin.':'Mueve el cursor: tu personaje te sigue. Arrastra para girar.');
   }catch{if(own===generation){viewer?.dispose();viewer=null;status('No se puede mostrar tu skin ahora. Tus datos de cuenta siguen disponibles.');}}
   finally{clearTimeout(timeout);bitmap?.close();}
