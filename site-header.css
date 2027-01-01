@@ -1,0 +1,20 @@
+
+:root{scroll-padding-top:104px}
+@media(max-width:680px){:root{scroll-padding-top:128px}}
+.brelvann-header{height:88px;position:sticky;top:0;z-index:10000;padding:0;background:#0d191ff5;border-bottom:1px solid #ffffff20;color:#f4f3e9;font:800 15px/1.3 'Nunito Sans',system-ui,sans-serif;box-sizing:border-box}
+.brelvann-header *{box-sizing:border-box}
+.brelvann-header .bv-wrap{width:min(1360px,calc(100% - 64px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brelvann-header a{color:inherit;text-decoration:none}
+.brelvann-header .bv-brand{display:flex;align-items:center;gap:12px;white-space:nowrap;font:800 27px/1.1 'Barlow Condensed',Impact,system-ui,sans-serif;letter-spacing:1px}
+.brelvann-header .bv-brand img{display:block;width:48px;height:48px;image-rendering:pixelated}
+.brelvann-header .bv-mc{color:#acd965;margin-left:5px}
+.brelvann-header .bv-version{display:flex;flex-direction:column;border-left:1px solid #ffffff30;padding-left:13px;font:700 10px/1.3 system-ui,sans-serif;letter-spacing:1px;color:#a9b8bc}
+.brelvann-header .bv-version strong{font-size:15px;letter-spacing:.5px;color:#acd965}
+.brelvann-header nav{display:flex;align-items:center;gap:24px;min-width:0}
+.brelvann-header nav a{white-space:nowrap;color:#bcc8ca;padding:8px 0;font-size:14px}
+.brelvann-header nav a:hover,.brelvann-header nav a[aria-current=page]{color:#acd965}
+.brelvann-header .bv-play{background:#acd965;color:#18250e;padding:10px 20px;border:1px solid #d5ef9e;border-bottom:3px solid #638334;border-radius:3px;white-space:nowrap;font-size:14px}
+.brelvann-header a:focus-visible{outline:3px solid #72d6cf;outline-offset:4px}
+@media(max-width:1100px) and (min-width:681px){.brelvann-header .bv-wrap{width:calc(100% - 36px);gap:14px}.brelvann-header nav{gap:14px}.brelvann-header nav a{font-size:12px}.brelvann-header .bv-brand{font-size:23px}.brelvann-header .bv-brand img{width:40px;height:40px}.brelvann-header .bv-play{padding:10px 13px}}
+@media(max-width:680px){.brelvann-header{height:112px}.brelvann-header .bv-wrap{width:calc(100% - 28px);display:grid;grid-template-columns:1fr auto;grid-template-rows:66px 45px;gap:0 10px}.brelvann-header .bv-brand{font-size:20px;gap:8px}.brelvann-header .bv-brand img{width:34px;height:34px}.brelvann-header .bv-version{padding-left:8px;font-size:7px}.brelvann-header .bv-version strong{font-size:10px}.brelvann-header .bv-play{grid-column:2;grid-row:1;font-size:12px;padding:8px 10px}.brelvann-header nav{grid-column:1/-1;grid-row:2;overflow-x:auto;gap:22px;max-width:100%;height:100%;scrollbar-width:thin}.brelvann-header nav a{font-size:12px}.brelvann-header .bv-mc{margin-left:3px}}
+@media(max-width:360px){.brelvann-header .bv-version{display:none}}
