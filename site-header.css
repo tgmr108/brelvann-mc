@@ -45,6 +45,8 @@ body:has(>.brelvann-header)>.review{margin-top:124px}
 .bv-dialog input:disabled{opacity:.55;cursor:not-allowed}
 .bv-dialog .bv-login-submit{display:block;width:100%;margin:24px 0 18px;padding:12px;border:1px solid #cdeca1;border-radius:24px;background:#acd965;color:#18250e;opacity:.45;font:800 14px/1.4 system-ui,sans-serif;cursor:not-allowed}
 .bv-dialog .bv-login-note{font-size:12px!important;line-height:1.6;margin:0!important;padding:14px;border:1px solid #72d6cf25;border-radius:12px;background:#223c3b66;color:#c5d5ce!important}
+.bv-dialog .bv-login-submit:enabled{opacity:1;cursor:pointer}
+.bv-dialog .bv-login-retry{cursor:pointer;margin:8px 0;padding:8px 12px;border:1px solid #74949650;border-radius:12px;background:transparent;color:#acd965;font:700 12px/1.4 system-ui,sans-serif}
 .bv-dialog .bv-login-help{display:inline-block;margin-top:18px;color:#acd965;font-size:12px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){.bv-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:20px}.bv-dialog .bv-login-grid{grid-template-columns:1fr;min-height:0}.bv-dialog .bv-login-scene{min-height:140px;background-position:center 55%}.bv-dialog .bv-login-scene p{font-size:24px;bottom:18px;left:22px}.bv-dialog .bv-login-panel{padding:36px 24px 24px}.bv-dialog .bv-login-panel h2{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.brelvann-header nav a{transition:none}}
