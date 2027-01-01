@@ -15,6 +15,14 @@ function dispose(){
 function unavailable(text){const stage=scene?.querySelector('.player-skin-stage');stage?.classList.add('is-unavailable');const retry=scene?.querySelector('[data-skin-retry]');if(retry)retry.hidden=false;status(text);}
 function status(text){const label=scene?.querySelector('[data-skin-status]');if(label)label.textContent=text;}
 function pause(){if(viewer)viewer.renderPaused=document.hidden||!inView;}
+function framePortrait(){
+  if(!viewer)return;
+  viewer.resetCameraPose();viewer.zoom=1.7;
+  const distance=viewer.camera.position.length();
+  viewer.controls.target.set(0,8,0);viewer.camera.position.set(0,8,distance);
+  viewer.camera.lookAt(0,8,0);viewer.controls.update();
+  viewer.playerObject.rotation.y=-.22;targetX=targetY=0;
+}
 function pointer(event){
   if(!viewer||reduced.matches||event.pointerType==='touch'||event.buttons)return;
   const box=viewer.canvas.getBoundingClientRect();
@@ -34,14 +42,14 @@ async function load(data){
   const canvas=node('canvas');canvas.setAttribute('aria-label','Skin 3D de '+data.user.nickName);canvas.tabIndex=0;
   stage.append(canvas);
   const caption=node('div',null,'player-skin-caption');
-  caption.append(node('span','TU JUGADOR','player-skin-eyebrow'),node('h2',data.user.nickName));
-  if(data.user.rankState==='confirmed')caption.append(node('span',data.user.globalRank,'player-skin-rank'));
+  caption.append(node('h2',data.user.nickName));
+  if(data.user.rankState==='confirmed')caption.prepend(node('span',data.user.globalRank,'player-skin-rank'));
   const note=node('div','Cargando tu skin del servidor\u2026','player-skin-status');note.dataset.skinStatus='';note.setAttribute('role','status');
   const actions=node('div',null,'player-skin-actions');actions.hidden=true;
   for(const [text,angle] of [['Girar a la izquierda',-.45],['Girar a la derecha',.45],['Restablecer vista',0]]){
-    const button=node('button',text);button.type='button';button.addEventListener('click',()=>{
+    const button=node('button',angle===0?'\u21ba':angle<0?'\u2190':'\u2192');button.type='button';button.setAttribute('aria-label',text);button.title=text;button.addEventListener('click',()=>{
       if(!viewer)return;
-      if(angle===0){viewer.resetCameraPose();viewer.playerObject.rotation.y=.15;targetX=targetY=0;}
+      if(angle===0){framePortrait();}
       else viewer.playerObject.rotation.y+=angle;
     });actions.append(button);
   }
@@ -73,25 +81,26 @@ async function load(data){
     const texture=document.createElement('canvas');texture.width=bitmap.width;texture.height=bitmap.height;
     texture.getContext('2d').drawImage(bitmap,0,0);bitmap.close();bitmap=null;
     const {SkinViewer,PlayerAnimation}=globalThis.skinview3d;
-    const current=new SkinViewer({canvas,width:Math.max(stage.clientWidth,240),height:Math.max(stage.clientHeight,350),pixelRatio:Math.min(devicePixelRatio,2),zoom:.85});
+    const current=new SkinViewer({canvas,width:Math.max(stage.clientWidth,240),height:Math.max(stage.clientHeight,240),pixelRatio:Math.min(devicePixelRatio,2),zoom:1.7});
     viewer=current;
     await current.loadSkin(texture,{model:model==='classic'?'default':'slim'});
     texture.width=texture.height=0;
     if(own!==generation){current.dispose();return;}
     viewer.controls.enablePan=false;viewer.controls.enableZoom=false;viewer.controls.enableRotate=true;
-    viewer.playerObject.rotation.y=.15;
+    viewer.controls.minPolarAngle=Math.PI*.4;viewer.controls.maxPolarAngle=Math.PI*.6;
     viewer.animation=new class extends PlayerAnimation{
       animate(player,delta){
         const head=player.skin.head.rotation,blend=1-Math.exp(-Math.min(delta,.1)*12);
         head.x+=(targetX-head.x)*blend;head.y+=(targetY-head.y)*blend;
       }
     };
+    framePortrait();
     canvas.addEventListener('keydown',event=>{
       if(!viewer||!['ArrowLeft','ArrowRight','Home'].includes(event.key))return;
-      event.preventDefault();if(event.key==='Home'){viewer.resetCameraPose();viewer.playerObject.rotation.y=.15;targetX=targetY=0;}
+      event.preventDefault();if(event.key==='Home'){framePortrait();}
       else viewer.playerObject.rotation.y+=event.key==='ArrowLeft'?-.2:.2;
     });
-    resize=new ResizeObserver(()=>{if(viewer)viewer.setSize(Math.max(stage.clientWidth,240),Math.max(stage.clientHeight,350));});resize.observe(stage);
+    resize=new ResizeObserver(()=>{if(viewer)viewer.setSize(Math.max(stage.clientWidth,240),Math.max(stage.clientHeight,240));});resize.observe(stage);
     observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;pause();});observer.observe(stage);
     caption.append(node('span',source==='applied-profile'?'Skin aplicada':'\u00daltima skin asignada','player-skin-source'));
     actions.hidden=false;status(reduced.matches?'Arrastra o usa los botones para girar tu skin.':'Mueve el cursor: tu personaje te sigue. Arrastra para girar.');

@@ -25,3 +25,20 @@
 .player-skin-retry{align-self:flex-start;border:1px solid #acd96555;border-radius:10px;padding:10px 14px;margin-top:12px;color:#cde8b0;background:#acd96512;font:700 12px system-ui;cursor:pointer}
 .player-skin-retry[hidden]{display:none}
 .player-skin-retry:focus-visible{outline:2px solid #72d6cf;outline-offset:3px}
+
+/* Perfil: tarjeta de retrato independiente, busto y fundido inferior. */
+.account-layout:has([data-player-scene]){grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px;overflow:visible;border:0;background:transparent;box-shadow:none;align-items:start}
+.account-layout:has([data-player-scene])>.account-panel{border:1px solid #acc7bc24;border-radius:26px;box-shadow:0 20px 60px #0002}
+.account-scene.has-player-skin{min-height:0;padding:24px 26px 22px;border:1px solid #acc7bc24;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#2d5048aa,transparent 65%),linear-gradient(155deg,#172e32,#0b191f);box-shadow:0 20px 60px #0003}
+.has-player-skin .player-skin-stage{flex:none;height:390px;min-height:0;overflow:hidden;mask-image:linear-gradient(to bottom,#000 0%,#000 73%,transparent 99%)}
+.has-player-skin .player-skin-stage::before{display:none}
+.has-player-skin .player-skin-stage canvas{border-radius:0}
+.player-skin-caption{padding-top:2px}
+.player-skin-caption h2{margin:8px 0 0;font-size:clamp(27px,2.35vw,36px);font-weight:900;line-height:1.08;letter-spacing:-1px}
+.player-skin-rank{padding:0;border:0;border-radius:0;background:transparent;font-size:18px;font-weight:850;line-height:1.2;letter-spacing:.3px}
+.player-skin-source{margin-top:16px;font-size:10px;opacity:.8}
+.player-skin-status{font-size:11px;line-height:1.6;margin-top:12px;min-height:0;color:#a6bcba}
+.player-skin-actions{gap:7px;margin-top:14px}
+.player-skin-actions button{flex:none;width:36px;height:32px;padding:3px;font-size:18px;border-radius:8px}
+.has-player-skin .player-skin-stage.is-unavailable{height:100px;min-height:0}
+@media(max-width:680px){.account-layout:has([data-player-scene]){grid-template-columns:1fr;gap:18px}.account-scene.has-player-skin{padding:20px 24px}.has-player-skin .player-skin-stage{height:330px}.player-skin-caption h2{font-size:30px}}
