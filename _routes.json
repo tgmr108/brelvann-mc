@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/style.css",
+    "/script.js",
+    "/site-header.css",
+    "/site-header.js",
+    "/server-icon.png",
+    "/emblema.png",
+    "/valle.webp",
+    "/refugio.webp",
+    "/lobby.webp",
+    "/account.css",
+    "/account-auth.mjs",
+    "/auth-client.mjs",
+    "/security-client.mjs",
+    "/security-ui.mjs",
+    "/security-validation.mjs",
+    "/assets/valle.webp",
+    "/assets/refugio.webp",
+    "/assets/server-icon.png",
+    "/assets/emblema.png"
+  ]
+}
