@@ -115,5 +115,5 @@ dialog?.addEventListener('close',clearPasswords);
 window.addEventListener('pagehide',clearPasswords);
 document.addEventListener('visibilitychange',() => { if (document.hidden) clearPasswords(); else refresh(); });
 export {client};
-export function invalidateAccount() { client.context = null; clearProfile(); clearPasswords(); controls(false); }
+export function invalidateAccount() { client.context = null; clearProfile(); clearPasswords(); controls(false); if (loginLink) loginLink.hidden = false; message('Tu sesi\u00f3n ha terminado. Vuelve a iniciar sesi\u00f3n.'); document.dispatchEvent(new Event('bv:session-updated')); }
 export const initialReady = refresh();

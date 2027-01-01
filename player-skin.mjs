@@ -12,6 +12,7 @@ function dispose(){
   viewer?.dispose();viewer=null;targetX=targetY=0;subject=null;
   scene?.replaceChildren();scene?.classList.remove('has-player-skin');
 }
+function unavailable(text){const stage=scene?.querySelector('.player-skin-stage');stage?.classList.add('is-unavailable');const retry=scene?.querySelector('[data-skin-retry]');if(retry)retry.hidden=false;status(text);}
 function status(text){const label=scene?.querySelector('[data-skin-status]');if(label)label.textContent=text;}
 function pause(){if(viewer)viewer.renderPaused=document.hidden||!inView;}
 function pointer(event){
@@ -44,14 +45,15 @@ async function load(data){
       else viewer.playerObject.rotation.y+=angle;
     });actions.append(button);
   }
-  scene.append(stage,caption,note,actions);
+  const retry=node('button','Volver a comprobar skin','player-skin-retry');retry.type='button';retry.dataset.skinRetry='';retry.hidden=true;retry.addEventListener('click',()=>{subject=null;sync();});
+  scene.append(stage,caption,note,actions,retry);
   abort=new AbortController();const timeout=setTimeout(()=>abort?.abort(),10000);
   let bitmap;
   try{
     const response=await fetch('/api/v1/me/skin',{credentials:'same-origin',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:abort.signal,headers:{Accept:'image/png'}});
     if(own!==generation)return;
     if(response.status===401){invalidateAccount();dispose();return;}
-    if(response.status===404){status('La skin del servidor todav\u00eda no est\u00e1 disponible.');return;}
+    if(response.status===404){unavailable('La skin del servidor todav\u00eda no est\u00e1 disponible.');return;}
     if(!response.ok||response.headers.get('Content-Type')?.split(';')[0]!=='image/png')throw Error('UNAVAILABLE');
     const model=response.headers.get('X-Brelvann-Skin-Model');
     const source=response.headers.get('X-Brelvann-Skin-Source');
@@ -93,7 +95,7 @@ async function load(data){
     observer=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;pause();});observer.observe(stage);
     caption.append(node('span',source==='applied-profile'?'Skin aplicada':'\u00daltima skin asignada','player-skin-source'));
     actions.hidden=false;status(reduced.matches?'Arrastra o usa los botones para girar tu skin.':'Mueve el cursor: tu personaje te sigue. Arrastra para girar.');
-  }catch{if(own===generation){viewer?.dispose();viewer=null;status('No se puede mostrar tu skin ahora. Tus datos de cuenta siguen disponibles.');}}
+  }catch{if(own===generation){viewer?.dispose();viewer=null;unavailable('No se puede mostrar tu skin ahora. Tus datos de cuenta siguen disponibles.');}}
   finally{clearTimeout(timeout);bitmap?.close();}
 }
 async function sync(){
@@ -103,7 +105,7 @@ async function sync(){
     const data=await client.me();
     if(profile.hidden||client.context?.authenticated!==true)return;
     if(subject!==data.user.subjectId)await load(data);
-  }catch{dispose();}
+  }catch{if(client.context?.authenticated!==true)invalidateAccount();dispose();}
 }
 if(scene&&profile){
   new MutationObserver(sync).observe(profile,{attributes:true,attributeFilter:['hidden']});

@@ -19,3 +19,9 @@
 @media(max-width:680px){.account-scene.has-player-skin{min-height:440px;padding:22px}.player-skin-stage{height:320px;min-height:320px}.player-skin-caption h2{font-size:27px}}
 
 .player-skin-source{display:block;color:#a6bcba!important;font-size:11px;margin-top:12px}
+
+.player-skin-stage.is-unavailable{height:160px;min-height:160px;flex:0}
+.player-skin-stage.is-unavailable canvas{visibility:hidden}
+.player-skin-retry{align-self:flex-start;border:1px solid #acd96555;border-radius:10px;padding:10px 14px;margin-top:12px;color:#cde8b0;background:#acd96512;font:700 12px system-ui;cursor:pointer}
+.player-skin-retry[hidden]{display:none}
+.player-skin-retry:focus-visible{outline:2px solid #72d6cf;outline-offset:3px}

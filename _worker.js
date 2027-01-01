@@ -11,14 +11,17 @@ function unavailable(request,status=503){
  return new Response(request.method==='HEAD'?null:body,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}});
 }
 async function decision(request,env){
- if(env.ACCESS_READY!=='true'||!env.AUTH_GATE?.fetch)return null;
+ if(env.ACCESS_READY!=='true'||!env.AUTH_GATE?.fetch)return {state:'unavailable'};
  try{
   const headers=new Headers();const cookie=request.headers.get('Cookie');if(cookie)headers.set('Cookie',cookie);
+  const source=request.headers.get('CF-Connecting-IP');if(source)headers.set('CF-Connecting-IP',source);
   const response=await env.AUTH_GATE.fetch(new Request(ORIGIN+'/api/v1/me',{headers}));
-  if(response.status!==200||!response.headers.get('Content-Type')?.startsWith('application/json'))return null;
-  const text=await response.text();if(text.length>16384)return null;const data=JSON.parse(text);
-  return data?.ok===true&&typeof data.user?.subjectId==='string'&&data.user.subjectId&&data.capabilities?.profile===true?data:null;
- }catch{return null;}
+  if(response.status===401)return {state:'anonymous'};
+  if(response.status===403)return {state:'denied'};
+  if(response.status!==200||!response.headers.get('Content-Type')?.startsWith('application/json'))return {state:'unavailable'};
+  const text=await response.text();if(text.length>16384)return {state:'unavailable'};const data=JSON.parse(text);
+  return data?.ok===true&&typeof data.user?.subjectId==='string'&&data.user.subjectId&&data.capabilities?.profile===true?{state:'verified',data}:{state:'unavailable'};
+ }catch{return {state:'unavailable'};}
 }
 function createPagesGuard(shopHTML){
  return {async fetch(request,env){
@@ -38,7 +41,10 @@ function createPagesGuard(shopHTML){
   }
   // Alternate Pages domains/previews never accept canonical-domain cookies.
   if(url.origin!==ORIGIN)return unavailable(request,403);
-  const own=await decision(request,env);if(!own)return unavailable(request);
+  const result=await decision(request,env);
+  if(result.state==='anonymous')return safe(Response.redirect(ORIGIN+'/login/',303));
+  if(result.state!=='verified')return unavailable(request,result.state==='denied'?403:503);
+  const own=result.data;
   if(path==='/shop'||path==='/shop/'||path==='/shop/index.html')return safe(new Response(request.method==='HEAD'?null:shopHTML,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
   if(path==='/player'||path==='/player/'||path==='/player/index.html')return Response.redirect(ORIGIN+'/cuenta/',308);
   if(path==='/map'||path.startsWith('/map/')){
