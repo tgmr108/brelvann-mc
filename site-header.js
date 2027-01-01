@@ -3,6 +3,7 @@
   const dialog = document.getElementById('bv-login-dialog');
   const opener = document.querySelector('[data-bv-login]');
   if (!dialog || !opener || typeof dialog.showModal !== 'function') return;
+  if (opener.dataset.accountReady !== 'true') opener.querySelector('span').textContent = 'Login';
   let lastOpener = opener;
   function openLogin(trigger = opener) {
     lastOpener = trigger;

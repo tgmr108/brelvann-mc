@@ -31,7 +31,7 @@ function clearProfile() {
   verified = false;
   if (profile) profile.hidden = true;
   profileFields?.replaceChildren();
-  if (opener) { opener.dataset.accountReady = 'false'; opener.querySelector('span').textContent = 'Entrar'; }
+  if (opener) { opener.dataset.accountReady = 'false'; opener.querySelector('span').textContent = 'Login'; }
 }
 function render(data) {
   verified = true;
