@@ -30,3 +30,5 @@
 .world-grid .feature p{color:#d2dfdf}
 .world-grid .feature h3,.world-grid .world-card h3{text-shadow:0 2px 12px #000b}
 @media(max-width:680px){.world-grid{padding:26px;gap:26px;background-position:38% center}.world-grid::before{background:linear-gradient(0deg,#07161cf7 0%,#07161ce8 55%,#07161c30 100%)}.world-grid .world-card{min-height:310px}.world-grid .world-card-copy{bottom:0;left:0}.world-grid .feature{gap:16px}.world-grid .feature p{max-width:none}}
+
+.steps .discord-access{margin-top:16px}.discord-access .button{gap:10px}
